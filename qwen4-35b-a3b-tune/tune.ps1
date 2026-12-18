@@ -1,8 +1,8 @@
-﻿# Qwen4-35B-A3B 一键调参（llama.cpp Vulkan 版，Windows）
+﻿# Qwen4-35B-A3B 一键测试（llama.cpp Vulkan 版，Windows）
 # 在你自己的电脑上，按 3 个场景分别试出“专家放内存几层”（-ncmoe）最合适：
 # 显存不溢出的前提下，尽量多放到显卡上。最后生成 3 个启动脚本和一份结果。
 #
-# 用法：双击“一键调参.bat”，按提示把 llama-server.exe 和模型文件拖进窗口。想改上下文大小，改下面“场景”里的 Ctx。
+# 用法：双击“一键测试.bat”，按提示把 llama-server.exe 和模型文件拖进窗口。想改上下文大小，改下面“场景”里的 Ctx。
 # 只在 AMD RX 6600 XT 8G + 64G 内存上验证过，别的配置欢迎反馈。
 
 param(
@@ -195,7 +195,7 @@ function Show($sc, $r) {
 }
 
 # ================= 开始 =================
-Say '=== Qwen4-35B-A3B 一键调参 ===' 'Cyan'
+Say '=== Qwen4-35B-A3B 一键测试 ===' 'Cyan'
 Say '结果仅供参考，不是完整调优：只找出不溢出的专家层数，配一套能稳定跑的参数；线程、KV 量化、MTP 草稿长度等都没调。' 'DarkGray'
 Say '注意：测的时候开着哪些软件，要和你平时用模型时一样。' 'Yellow'
 Say '  平时开着浏览器用，就开着浏览器测；测的时候关掉、用的时候又打开，显存会被占走，照样会溢出变慢。' 'Yellow'
@@ -203,7 +203,7 @@ Say '  想多放几层到显卡、跑得更快，就测和用的时候都把浏�
 Say ''
 
 if (Get-Process llama-server -ErrorAction SilentlyContinue) {
-    Say '检测到已经有 llama-server 在运行，请先关掉它（或者关掉别的调参窗口），再重新运行。' 'Red'
+    Say '检测到已经有 llama-server 在运行，请先关掉它（或者关掉别的测试窗口），再重新运行。' 'Red'
     return   # 不用 exit：在线运行时 exit 会把整个 PowerShell 窗口关掉
 }
 $LlamaPath = Get-LlamaDir
@@ -415,7 +415,7 @@ $summary = @(
     "显卡：$($Dev.Name) $([math]::Round($Dev.TotalMB/1024))G（开始前已占用 $([math]::Round($usedMB/1024,1))G）",
     "内存：$ramGB G　CPU：$cpu",
     "模型：$(Split-Path $ModelPath -Leaf)"
-) + $lines + @('（Qwen4-35B-A3B 一键调参，llama.cpp Vulkan，生成速度开着 MTP；结果仅供参考，不是完整调优）')
+) + $lines + @('（Qwen4-35B-A3B 一键测试，llama.cpp Vulkan，生成速度开着 MTP；结果仅供参考，不是完整调优）')
 
 $resultPath = Join-Path $Here '结果.txt'
 [IO.File]::WriteAllLines($resultPath, $summary, (New-Object Text.UTF8Encoding($true)))

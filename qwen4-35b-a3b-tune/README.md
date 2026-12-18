@@ -1,4 +1,4 @@
-# Qwen4-35B-A3B 一键调参（llama.cpp Vulkan，Windows）
+# Qwen4-35B-A3B 一键测试（llama.cpp Vulkan，Windows）
 
 视频《把 5 年前的 8G A 卡榨干，35B 的 Qwen4 到底能不能用？》里用到的工具。
 
@@ -39,7 +39,7 @@ irm https://raw.githubusercontent.com/mrxxaxx/video-scripts/main/qwen4-35b-a3b-t
 
 不用下载任何文件，跑完的启动脚本和结果放在桌面的 `Qwen4-tune` 文件夹。运行前想先看看代码，就打开上面这个链接，以及同目录的 `tune.ps1`。
 
-**方式二：下载后双击**。下载这个文件夹里的 `一键调参.bat` 和 `tune.ps1`，放在一起，双击 `一键调参.bat`。如果 Windows 弹出“Windows 已保护你的电脑”，点“更多信息”，再点“仍要运行”。结果放在这两个文件旁边。
+**方式二：下载后双击**。下载这个文件夹里的 `一键测试.bat` 和 `tune.ps1`，放在一起，双击 `一键测试.bat`。如果 Windows 弹出“Windows 已保护你的电脑”，点“更多信息”，再点“仍要运行”。结果放在这两个文件旁边。
 
 然后按提示操作：
    1. 把 `llama-server.exe` 拖进窗口，按回车；
